@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiệm Bánh Mộng Mơ | Nghệ Thuật Bánh Ngọt Á - Âu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FDFBF7;
+      --card-bg: #FFFFFF;
+      --text-primary: #3D2B1F;
+      --text-muted: #7C685A;
+      --accent: #C66D4B;
+      --accent-hover: #A85738;
+      --soft-sand: #F4EDE4;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-primary);
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3, .font-serif-title {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .bakery-shadow {
+      box-shadow: 0 10px 30px -5px rgba(61, 43, 31, 0.08);
+    }
+    .bakery-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -8px rgba(61, 43, 31, 0.14);
+    }
+    .modal-backdrop {
+      background-color: rgba(34, 22, 15, 0.55);
+      backdrop-filter: blur(4px);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4EDE4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4C3B3;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C66D4B;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#C66D4B] selection:text-white">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-[#FDFBF7]/90 backdrop-blur-md border-b border-[#EADFD3]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="text-2xl">🥐</span>
+        <div>
+          <span class="font-serif-title text-2xl font-bold tracking-tight text-[#3D2B1F] block leading-none">Tiệm Bánh Mộng Mơ</span>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-[#9A8270]">L'Art de la Pâtisserie</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#5E493A]">
+        <a href="#bo-suu-tap" class="hover:text-[#C66D4B] transition">Bộ Sưu Tập</a>
+        <a href="#goi-y-tam-trang" class="hover:text-[#C66D4B] transition">Chọn Bánh Theo Tâm Trạng</a>
+        <a href="#cam-nang" class="hover:text-[#C66D4B] transition">Cẩm Nang Thưởng Thức</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="openFavoritesModal()" class="relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F4EDE4] hover:bg-[#EADFD3] text-sm font-semibold text-[#3D2B1F] transition">
+          <span>❤️</span>
+          <span class="hidden sm:inline">Yêu thích</span>
+          <span id="fav-count" class="ml-0.5 px-1.5 py-0.2 text-xs rounded-full bg-[#C66D4B] text-white">0</span>
+        </button>
+        <button onclick="openTrayModal()" class="relative inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#3D2B1F] hover:bg-[#573E2D] text-sm font-semibold text-white transition shadow-sm">
+          <span>🧺</span>
+          <span>Khay Bánh</span>
+          <span id="tray-count" class="ml-0.5 px-1.5 py-0.2 text-xs rounded-full bg-[#C66D4B] text-white">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-24 border-b border-[#EADFD3]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F4EDE4] text-[#9E5235] text-xs font-semibold tracking-wide uppercase">
+            <span>✨ Bách khoa toàn thư & Cẩm nang bánh ngọt</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#3D2B1F] leading-[1.12]">
+            Hương vị tinh tế từ những mẻ bánh <span class="italic text-[#C66D4B]">nướng thủ công</span>
+          </h1>
+          <p class="text-base sm:text-lg text-[#6D5A4C] max-w-2xl leading-relaxed">
+            Khám phá thế giới đa sắc màu của 12 dòng bánh nổi tiếng từ Pháp, Ý đến hương vị truyền thống Việt Nam. Tìm hiểu nguồn gốc, công thức chuẩn vị và tự tay thiết kế khay bánh thưởng trà cho riêng bạn.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#bo-suu-tap" class="px-6 py-3.5 rounded-full bg-[#C66D4B] hover:bg-[#A85738] text-white font-semibold text-sm transition shadow-md">
+              Khám phá các loại bánh
+            </a>
+            <a href="#goi-y-tam-trang" class="px-6 py-3.5 rounded-full bg-white border border-[#DECFC0] hover:border-[#C66D4B] text-[#3D2B1F] font-semibold text-sm transition">
+              ✨ Gợi ý bánh ngẫu nhiên
+            </a>
+          </div>
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-[#EADFD3] max-w-lg">
+            <div>
+              <p class="font-serif-title text-2xl sm:text-3xl font-bold text-[#3D2B1F]">12+</p>
+              <p class="text-xs text-[#7C685A]">Dòng bánh đặc trưng</p>
+            </div>
+            <div>
+              <p class="font-serif-title text-2xl sm:text-3xl font-bold text-[#3D2B1F]">Á & Âu</p>
+              <p class="text-xs text-[#7C685A]">Giao thoa ẩm thực</p>
+            </div>
+            <div>
+              <p class="font-serif-title text-2xl sm:text-3xl font-bold text-[#3D2B1F]">100%</p>
+              <p class="text-xs text-[#7C685A]">Công thức chi tiết</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden bakery-shadow border-4 border-white aspect-[4/4.3]">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=80" alt="Bánh nướng thủ công" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#2A1B12]/75 via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 bg-white/95 backdrop-blur-sm p-4 rounded-2xl">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#C66D4B]">Món nổi bật hôm nay</span>
+                  <h3 class="text-xl font-bold text-[#3D2B1F]">Croissant Bơ Pháp Ngàn Lớp</h3>
+                </div>
+                <button onclick="openDetailModal(2)" class="px-3.5 py-2 rounded-xl bg-[#F4EDE4] hover:bg-[#C66D4B] hover:text-white text-xs font-semibold transition">
+                  Xem chi tiết →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog Section -->
+  <section id="bo-suu-tap" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C66D4B]">Danh mục tuyển chọn</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#3D2B1F] mt-1">Thế Giới Các Loại Bánh</h2>
+      </div>
+
+      <!-- Search Box -->
+      <div class="relative w-full md:w-80">
+        <input
+          type="text"
+          id="search-input"
+          oninput="filterCakes()"
+          placeholder="Tìm tên bánh, nguyên liệu (VD: matcha, bơ)..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-[#DECFC0] text-sm focus:outline-none focus:border-[#C66D4B] transition"
+        />
+        <span class="absolute left-3.5 top-2.5 text-[#9A8270]">🔍</span>
+      </div>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div id="category-filters" class="flex flex-wrap gap-2.5 mb-8">
+      <button onclick="setCategory('all')" data-cat="all" class="cat-btn active px-4 py-2 rounded-full text-sm font-semibold bg-[#3D2B1F] text-white transition">
+        Tất cả (12)
+      </button>
+      <button onclick="setCategory('Bánh Kem & Lạnh')" data-cat="Bánh Kem & Lạnh" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-[#F4EDE4] text-[#5E493A] hover:bg-[#EADFD3] transition">
+        🍰 Bánh Kem & Lạnh
+      </button>
+      <button onclick="setCategory('Bánh Ngàn Lớp & Nướng')" data-cat="Bánh Ngàn Lớp & Nướng" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-[#F4EDE4] text-[#5E493A] hover:bg-[#EADFD3] transition">
+        🥐 Bánh Ngàn Lớp & Nướng
+      </button>
+      <button onclick="setCategory('Bánh Mì Thủ Công')" data-cat="Bánh Mì Thủ Công" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-[#F4EDE4] text-[#5E493A] hover:bg-[#EADFD3] transition">
+        🥖 Bánh Mì Thủ Công
+      </button>
+      <button onclick="setCategory('Bánh Truyền Thống Việt')" data-cat="Bánh Truyền Thống Việt" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-[#F4EDE4] text-[#5E493A] hover:bg-[#EADFD3] transition">
+        🌿 Bánh Truyền Thống Việt
+      </button>
+    </div>
+
+    <!-- Grid -->
+    <div id="cakes-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Cards injected via JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-[#EADFD3]">
+      <p class="text-4xl mb-3">🧁</p>
+      <h3 class="text-2xl font-bold text-[#3D2B1F]">Không tìm thấy chiếc bánh phù hợp</h3>
+      <p class="text-sm text-[#7C685A] mt-1">Thử tìm với từ khóa khác hoặc đặt lại bộ lọc danh mục nhé.</p>
+      <button onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-full bg-[#C66D4B] text-white text-sm font-semibold">
+        Xem tất cả các loại bánh
+      </button>
+    </div>
+  </section>
+
+  <!-- Mood Recommender Section -->
+  <section id="goi-y-tam-trang" class="py-16 bg-[#F4EDE4] border-y border-[#EADFD3]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C66D4B]">Trải nghiệm tương tác</span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-[#3D2B1F] mt-1">Hôm Nay Bạn Muốn Thưởng Thức Vị Gì?</h2>
+      <p class="text-sm sm:text-base text-[#6D5A4C] mt-2 max-w-xl mx-auto">
+        Chọn khẩu vị hoặc tâm trạng hiện tại của bạn, tiệm bánh sẽ gợi ý ngay một món bánh hoàn hảo kèm đồ uống đi kèm.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-3 mt-7">
+        <button onclick="recommendByMood('sweet')" class="px-5 py-3 rounded-2xl bg-white hover:bg-[#3D2B1F] hover:text-white text-sm font-semibold shadow-sm transition">
+          🍫 Ngọt ngào & Đậm đà
+        </button>
+        <button onclick="recommendByMood('crispy')" class="px-5 py-3 rounded-2xl bg-white hover:bg-[#3D2B1F] hover:text-white text-sm font-semibold shadow-sm transition">
+          🥐 Giòn rụm & Thơm bơ
+        </button>
+        <button onclick="recommendByMood('traditional')" class="px-5 py-3 rounded-2xl bg-white hover:bg-[#3D2B1F] hover:text-white text-sm font-semibold shadow-sm transition">
+          🍵 Thanh nhẹ & Truyền thống
+        </button>
+        <button onclick="recommendByMood('savory')" class="px-5 py-3 rounded-2xl bg-white hover:bg-[#3D2B1F] hover:text-white text-sm font-semibold shadow-sm transition">
+          🧀 Mặn mà & Béo ngậy
+        </button>
+      </div>
+
+      <!-- Recommendation Result Box -->
+      <div id="mood-result" class="mt-8 bg-white rounded-3xl p-6 sm:p-8 bakery-shadow text-left max-w-3xl mx-auto border border-[#EADFD3]">
+        <div class="flex flex-col sm:flex-row items-center gap-6">
+          <img id="mood-img" src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80" alt="Tiramisu" class="w-full sm:w-44 h-44 object-cover rounded-2xl flex-shrink-0">
+          <div class="space-y-2.5 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#FDF3EE] text-[#C66D4B] text-xs font-bold">Gợi ý dành riêng cho bạn</span>
+              <span id="mood-origin" class="text-xs text-[#7C685A]">• 🇮🇹 Ý</span>
+            </div>
+            <h3 id="mood-title" class="text-2xl sm:text-3xl font-bold text-[#3D2B1F]">Tiramisu Cổ Điển</h3>
+            <p id="mood-desc" class="text-sm text-[#6D5A4C] leading-relaxed">
+              Sự hòa quyện quyến rũ giữa bánh Sampa nhúng cà phê Espresso đậm đặc, kem phô mai Mascarpone béo mịn và lớp bột cacao đắng nhẹ.
+            </p>
+            <div class="pt-1 flex flex-wrap items-center justify-between gap-3">
+              <span id="mood-pairing" class="text-xs font-semibold text-[#5E493A] bg-[#F4EDE4] px-3 py-1.5 rounded-lg">
+                ☕ Thưởng thức cùng: Cà phê Espresso hoặc Trà đen
+              </span>
+              <button id="mood-detail-btn" onclick="openDetailModal(1)" class="text-sm font-bold text-[#C66D4B] hover:underline">
+                Xem công thức chi tiết →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tea & Pastry Pairing Guide -->
+  <section id="cam-nang" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C66D4B]">Nghệ thuật kết hợp</span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-[#3D2B1F] mt-1">Cẩm Nang Chọn Trà & Bánh</h2>
+      <p class="text-sm text-[#6D5A4C] mt-2">Một tách trà phù hợp sẽ làm cân bằng độ ngọt và tôn lên trọn vẹn hương thơm của từng lớp bơ sữa.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-3xl border border-[#EADFD3] bakery-shadow">
+        <div class="w-12 h-12 rounded-2xl bg-[#FDF3EE] flex items-center justify-center text-2xl mb-4">🫖</div>
+        <h3 class="text-2xl font-bold text-[#3D2B1F]">Trà Bá Tước (Earl Grey)</h3>
+        <p class="text-xs font-semibold text-[#C66D4B] uppercase tracking-wider mt-1">Hợp với: Croissant, Tart Trứng, Macaron</p>
+        <p class="text-sm text-[#6D5A4C] mt-3 leading-relaxed">
+          Hương cam Bergamot thanh thoát trong trà đen giúp làm dịu vị béo ngậy của bơ Pháp và kem trứng nướng, mang lại hậu vị sảng khoái.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-[#EADFD3] bakery-shadow">
+        <div class="w-12 h-12 rounded-2xl bg-[#FDF3EE] flex items-center justify-center text-2xl mb-4">🍵</div>
+        <h3 class="text-2xl font-bold text-[#3D2B1F]">Trà Sen & Trà Xanh Rang</h3>
+        <p class="text-xs font-semibold text-[#C66D4B] uppercase tracking-wider mt-1">Hợp với: Bánh Trung Thu, Bánh Da Lợn</p>
+        <p class="text-sm text-[#6D5A4C] mt-3 leading-relaxed">
+          Vị chát dịu tự nhiên của trà xanh Việt Nam là mảnh ghép hoàn hảo cho các loại bánh nhân đậu xanh, hạt sen hay nước cốt dừa truyền thống.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-[#EADFD3] bakery-shadow">
+        <div class="w-12 h-12 rounded-2xl bg-[#FDF3EE] flex items-center justify-center text-2xl mb-4">☕</div>
+        <h3 class="text-2xl font-bold text-[#3D2B1F]">Cà Phê Đen / Cold Brew</h3>
+        <p class="text-xs font-semibold text-[#C66D4B] uppercase tracking-wider mt-1">Hợp với: Tiramisu, Basque Cheesecake</p>
+        <p class="text-sm text-[#6D5A4C] mt-3 leading-relaxed">
+          Độ chua thanh và đắng nhẹ của cà phê nguyên chất đánh thức vị giác, cân bằng độ đậm đặc của phô mai kem nướng và sô-cô-la.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#3D2B1F] text-[#EADFD3] py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <div class="flex items-center justify-center md:justify-start gap-2">
+          <span class="text-2xl">🥐</span>
+          <span class="font-serif-title text-2xl font-bold text-white">Tiệm Bánh Mộng Mơ</span>
+        </div>
+        <p class="text-xs text-[#B8A698] mt-1.5">Nơi lưu giữ hương vị ngọt ngào và câu chuyện của những chiếc bánh thủ công.</p>
+      </div>
+      <div class="text-xs text-[#B8A698] text-center md:text-right">
+        <p>Thiết kế giao diện bách khoa & trải nghiệm ẩm thực tương tác.</p>
+        <p class="mt-1">© 2026 Tiệm Bánh Mộng Mơ. Dữ liệu yêu thích được lưu trực tiếp trên trình duyệt của bạn.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#FDFBF7] rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-[#EADFD3] my-8 animate-fadeIn">
+      <div class="relative h-64 sm:h-72">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+        <button onclick="closeDetailModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#3D2B1F] font-bold flex items-center justify-center shadow-md transition">
+          ✕
+        </button>
+        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#2A1B12]/90 via-[#2A1B12]/50 to-transparent p-6">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-white/90 mb-1">
+            <span id="modal-cat" class="px-2.5 py-0.5 rounded-full bg-[#C66D4B] font-semibold"></span>
+            <span id="modal-origin"></span>
+            <span id="modal-cal"></span>
+          </div>
+          <h3 id="modal-title" class="text-3xl sm:text-4xl font-bold text-white"></h3>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6 max-h-[65vh] overflow-y-auto">
+        <p id="modal-story" class="text-sm sm:text-base text-[#5E493A] leading-relaxed italic border-l-4 border-[#C66D4B] pl-4"></p>
+
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div class="bg-white p-5 rounded-2xl border border-[#EADFD3]">
+            <h4 class="font-bold text-[#3D2B1F] text-base mb-3 flex items-center gap-2">
+              <span>🥣</span> Nguyên liệu cốt lõi
+            </h4>
+            <ul id="modal-ingredients" class="space-y-2 text-sm text-[#5E493A] list-disc list-inside"></ul>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-[#EADFD3]">
+            <h4 class="font-bold text-[#3D2B1F] text-base mb-3 flex items-center gap-2">
+              <span>👩‍🍳</span> Quy trình chế biến
+            </h4>
+            <ol id="modal-steps" class="space-y-2 text-sm text-[#5E493A] list-decimal list-inside"></ol>
+          </div>
+        </div>
+
+        <div class="bg-[#F4EDE4] p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#C66D4B]">Mẹo thưởng thức chuẩn vị</span>
+            <p id="modal-pairing" class="text-sm font-medium text-[#3D2B1F] mt-0.5"></p>
+          </div>
+          <div class="flex items-center gap-2.5 flex-shrink-0">
+            <button id="modal-fav-btn" class="px-4 py-2.5 rounded-xl bg-white border border-[#DECFC0] hover:border-[#C66D4B] text-sm font-semibold transition">
+              ❤️ Yêu thích
+            </button>
+            <button id="modal-tray-btn" class="px-4 py-2.5 rounded-xl bg-[#C66D4B] hover:bg-[#A85738] text-white text-sm font-semibold transition">
+              + Thêm vào khay
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Favorites Modal -->
+  <div id="favorites-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-[#FDFBF7] rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-[#EADFD3]">
+      <div class="flex items-center justify-between pb-4 border-b border-[#EADFD3]">
+        <h3 class="text-2xl font-bold text-[#3D2B1F]">❤️ Danh Sách Bánh Yêu Thích</h3>
+        <button onclick="closeFavoritesModal()" class="w-8 h-8 rounded-full bg-[#F4EDE4] hover:bg-[#EADFD3] flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div id="favorites-list" class="py-4 space-y-3 max-h-80 overflow-y-auto">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Tasting Tray Modal -->
+  <div id="tray-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-[#FDFBF7] rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-[#EADFD3]">
+      <div class="flex items-center justify-between pb-4 border-b border-[#EADFD3]">
+        <div>
+          <h3 class="text-2xl font-bold text-[#3D2B1F]">🧺 Khay Thử Bánh Của Bạn</h3>
+          <p class="text-xs text-[#7C685A]">Lên thực đơn tiệc trà hoặc ước tính khẩu phần</p>
+        </div>
+        <button onclick="closeTrayModal()" class="w-8 h-8 rounded-full bg-[#F4EDE4] hover:bg-[#EADFD3] flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div id="tray-list" class="py-4 space-y-3 max-h-72 overflow-y-auto">
+        <!-- Injected via JS -->
+      </div>
+      <div id="tray-summary" class="pt-4 border-t border-[#EADFD3] space-y-3">
+        <div class="flex justify-between text-sm">
+          <span class="text-[#6D5A4C]">Tổng số lượng bánh:</span>
+          <span id="tray-total-items" class="font-bold text-[#3D2B1F]">0 chiếc</span>
+        </div>
+        <div class="flex justify-between text-sm">
+          <span class="text-[#6D5A4C]">Tổng năng lượng ước tính:</span>
+          <span id="tray-total-cal" class="font-bold text-[#C66D4B]">0 kcal</span>
+        </div>
+        <button onclick="clearTray()" class="w-full py-2.5 rounded-xl bg-[#F4EDE4] hover:bg-[#EADFD3] text-xs font-semibold text-[#5E493A] transition">
+          Làm trống khay bánh
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-[#3D2B1F] text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2">
+    <span>✨</span>
+    <span id="toast-msg">Đã cập nhật!</span>
+  </div>
+
+  <script>
+    const cakesData = [
+      {
+        id: 1,
+        name: "Tiramisu Cổ Điển",
+        category: "Bánh Kem & Lạnh",
+        origin: "🇮🇹 Nước Ý",
+        calories: 320,
+        mood: "sweet",
+        shortDesc: "Lớp kem phô mai Mascarpone béo mịn xen kẽ bánh Sampa thấm đẫm cà phê Espresso và bột cacao.",
+        story: "Trong tiếng Ý, 'Tiramisu' có nghĩa là 'Hãy mang em đi' hoặc 'Làm em vui lên'. Ra đời tại vùng Veneto, chiếc bánh là bản giao hưởng hoàn hảo giữa vị đắng của cà phê, chút nồng nàn của rượu Rhum và độ béo thanh thoát của phô mai tươi.",
+        image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80",
+        ingredients: ["250g phô mai Mascarpone", "3 lòng đỏ trứng gà thanh trùng", "150ml cà phê Espresso đậm đặc", "1 gói bánh quy Sampa (Ladyfingers)", "Bột cacao nguyên chất & 15ml rượu Rhum"],
+        steps: ["Đánh bông lòng đỏ trứng với đường trên hơi nước ấm.", "Trộn đều hỗn hợp trứng với phô mai Mascarpone đến khi mịn mượt.", "Nhúng nhanh bánh Sampa qua cà phê ấm và xếp vào khuôn.", "Phủ xen kẽ lớp kem và bánh, giữ lạnh ít nhất 4 giờ rồi rắc bột cacao."],
+        pairing: "Cà phê Espresso nóng hoặc Trà đen Bá Tước không đường."
+      },
+      {
+        id: 2,
+        name: "Croissant Bơ Pháp",
+        category: "Bánh Ngàn Lớp & Nướng",
+        origin: "🇫🇷 Nước Pháp",
+        calories: 280,
+        mood: "crispy",
+        shortDesc: "Vỏ bánh vàng ruộm giòn tan với hàng trăm lớp bơ lạt xếp chồng tạo nên cấu trúc tổ ong đặc trưng.",
+        story: "Biểu tượng của bữa sáng kiểu Pháp. Bí quyết tạo nên một chiếc Croissant hoàn hảo nằm ở kỹ thuật cán gập bột lạnh (lamination) để bơ và bột tách thành 27 lớp mỏng, nở phồng thơm ngát khi gặp nhiệt độ cao.",
+        image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80",
+        ingredients: ["500g bột mì đa dụng (hàm lượng protein 11%)", "250g bơ lạt Pháp (82% béo) cán dẹt", "60g đường, 10g muối, 10g men nở", "260ml sữa tươi không đường lạnh"],
+        steps: ["Nhào bột với sữa, men, đường và ủ lạnh qua đêm.", "Gói tấm bơ lạnh vào giữa khối bột và cán gập 3 lần (tạo 27 lớp).", "Cắt bột thành hình tam giác cân và cuộn tròn tạo hình sừng bò.", "Ủ nở ở 26°C trong 2 giờ, phết lòng đỏ trứng và nướng ở 200°C trong 18 phút."],
+        pairing: "Cà phê Latte sữa nóng hoặc Sô-cô-la nóng."
+      },
+      {
+        id: 3,
+        name: "Bánh Mì Sài Gòn",
+        category: "Bánh Mì Thủ Công",
+        origin: "🇻🇳 Việt Nam",
+        calories: 350,
+        mood: "crispy",
+        shortDesc: "Lớp vỏ mỏng giòn rụm đặc trưng ôm trọn phần ruột xốp mềm, hòa quyện pate gan, chả lụa và đồ chua.",
+        story: "Được vinh danh là một trong những món bánh mì kẹp ngon nhất thế giới. Bánh mì Việt Nam được biến tấu từ Baguette Pháp với ruột rỗng nhẹ hơn, vỏ giòn tan ngay khi cắn, tạo không gian hoàn hảo cho hàng chục loại nhân đậm đà.",
+        image: "https://images.unsplash.com/photo-1600454309261-3dc9b7597637?auto=format&fit=crop&w=800&q=80",
+        ingredients: ["500g bột mì số 13", "310ml nước lạnh, 8g men nở, 8g muối", "10ml nước cốt chanh hoặc giấm (giúp vỏ giòn)", "Pate gan, thịt nguội, chả lụa, dưa leo, đồ chua, rau mùi"],
+        steps: ["Nhào bột đến khi kéo màng mỏng mịn, ủ nghỉ 45 phút.", "Chia bột, tạo hình thuôn dài hai đầu nhọn và ủ nở lần 2.", "Rạch một đường dọc thân bánh, xịt đẫm nước lên mặt bánh.", "Nướng ở 230°C có hơi nước trong 16 phút đến khi vỏ vàng giòn."],
+        pairing: "Cà phê sữa đá Sài Gòn hoặc Trà đá chanh."
+      },
+      {
+        id: 4,
+        name: "Bánh Da Lợn Đậu Xanh",
+        category: "Bánh Truyền Thống Việt",
+        origin: "🇻🇳 Nam Bộ, Việt Nam",
+        calories: 210,
+        mood: "traditional",
+        shortDesc: "Từng lớp bánh dẻo dai mềm mịn xen kẽ giữa màu xanh thơm hương lá dứa và vị bùi béo của đậu xanh.",
+        story: "Món bánh dân dã gắn liền với ký ức tuổi thơ miền Tây Nam Bộ. Tên gọi 'da lợn' xuất phát từ bề mặt bánh bóng mượt, độ dẻo dai vừa phải khi xếp chồng nhiều lớp bột năng và nước cốt dừa hấp cách thủy.",
+        image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=800&q=80",
+        ingredients: ["250g bột năng & 50g bột gạo", "150g đậu xanh cà vỏ hấp chín", "400ml nước cốt dừa tươi", "100ml nước cốt lá dứa tươi, 200g đường"],
+        steps: ["Xay nhuyễn đậu xanh với một nửa phần nước cốt dừa và bột.", "Pha phần bột còn lại với nước cốt lá dứa để tạo màu xanh tự nhiên.", "Đổ từng lớp mỏng vào khuôn thoa dầu, hấp chín từng lớp 5-7 phút.", "Để bánh nguội hoàn toàn mới cắt bằng dao bọc màng thực phẩm."],
+        pairing: "Trà xanh Thái Nguyên ấm hoặc Trà hoa nhài."
+      },
+      {
+        id: 5,
+        name: "Macaron Pháp Nhiều Vị",
+        category: "Bánh Kem & Lạnh",
+        origin: "🇫🇷 Nước Pháp",
+        calories: 140,
+        mood: "sweet",
+        shortDesc: "Hai lớp vỏ hạnh nhân giòn nhẹ bên ngoài, dẻo mềm bên trong kẹp nhân kem ganache tan chảy.",
+        story: "Được mệnh danh là 'nàng tiểu thư đỏng đảnh' của làng bánh Pháp vì đòi hỏi sự chính xác tuyệt đối về độ ẩm và kỹ thuật trộn bột (macaronage) để tạo nên phần chân bánh (pied) đặc trưng.",
+        image: "https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=800&q=80",
+        ingredients: ["150g bột hạnh nhân xay siêu mịn", "150g đường bột", "110g lòng trắng trứng (để ở nhiệt độ phòng)", "150g đường cát, nhân kem bơ/ganache sô-cô-la"],
+        steps: ["Rây mịn bột hạnh nhân và đường bột 2 lần.", "Đánh bông lòng trắng trứng với đường đến khi tạo chóp cứng bóng.", "Trộn bột theo kỹ thuật macaronage đến khi bột chảy như dải ruy băng.", "Bắt bánh lên khay, để khô mặt 40 phút rồi nướng ở 150°C trong 14 phút."],
+        pairing: "Trà hoa hồng hoặc Trà trắng thanh khiết."
+      },
+      {
+        id: 6,
+        name: "Basque Burnt Cheesecake",
+        category: "Bánh Kem & Lạnh",
+        origin: "🇪🇸 Tây Ban Nha",
+        calories: 390,
+        mood: "savory",
+        shortDesc: "Lớp mặt nướng cháy xém caramel quyến rũ bao bọc phần lõi phô mai mềm tan như kem.",
+        story: "Ra đời năm 1990 tại quán La Viña (San Sebastián, Tây Ban Nha), chiếc bánh phá vỡ mọi quy tắc làm cheesecake truyền thống: không đế bánh quy, nướng nhiệt độ cao để lớp mặt cháy sém tạo hương caramel đắng nhẹ cân bằng vị béo.",
+        image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80",
+        ingredients: ["500g phô mai kem (Cream Cheese)", "250ml kem tươi (Whipping Cream)", "150g đường, 3 quả trứng gà lớn", "15g bột bắp, 1 thìa tinh chất vani"],
+        steps: ["Đánh mềm Cream Cheese với đường ở nhiệt độ phòng.", "Thêm từng quả trứng vào trộn đều, sau đó cho kem tươi và vani.", "Rây bột bắp vào khuấy mịn, đổ vào khuôn lót giấy nến nhăn.", "Nướng ở 220°C trong 25-30 phút đến khi mặt cháy nâu cánh gián."],
+        pairing: "Cà phê Cold Brew hoặc Trà đen đào."
+      },
+      {
+        id: 7,
+        name: "Tart Trứng Hồng Kông",
+        category: "Bánh Ngàn Lớp & Nướng",
+        origin: "🇭🇰 Hồng Kông / Bồ Đào Nha",
+        calories: 240,
+        mood: "crispy",
+        shortDesc: "Đế bánh ngàn lớp giòn rụm nâng đỡ phần nhân kem trứng sữa vàng óng, mềm mịn tan ngay đầu lưỡi.",
+        story: "Bắt nguồn từ món Pastel de Nata của Bồ Đào Nha qua Macau rồi trở thành biểu tượng Dimsum tại Hồng Kông. Chiếc bánh ngon nhất khi vừa ra lò, vỏ giòn tách lớp và nhân trứng ấm nóng thơm lừng mùi vani.",
+        image: "https://images.unsplash.com/photo-1587241321921-91a834d6d191?auto=format&fit=crop&w=800&q=80",
+        ingredients: ["1 đế vỏ bánh ngàn lớp (Puff Pastry)", "4 lòng đỏ trứng gà", "200ml sữa tươi không đường", "100ml kem tươi, 70g đường, 1 ống vani"],
+        steps: ["Cán mỏng vỏ bánh ngàn lớp và ấn nhẹ vào từng khuôn tart nhỏ.", "Nấu ấm sữa tươi với đường cho tan, để nguội bớt.", "Đánh tan lòng đỏ trứng với kem tươi và vani, hòa cùng sữa và rây mịn.", "Rót nhân đầy 80% khuôn, nướng ở 210°C trong 18-20 phút."],
+        pairing: "Trà Ô Long rang hoặc Trà sữa Hồng Kông."
+      },
+      {
+        id: 8,
+        name: "Bánh Trung Thu Nướng",
+        category: "Bánh Truyền Thống Việt",
+        origin: "🇻🇳 Việt Nam",
+        calories: 420,
+        mood: "traditional",
+        shortDesc: "Lớp vỏ nướng vàng nâu bóng bẩy ôm trọn nhân thập cẩm hoặc hạt sen trứng muối đậm đà tình thân.",
+        story: "Biểu tượng của Tết Đoàn Viên mỗi độ thu về. Vỏ bánh được làm từ nước đường nấu ủ nhiều tháng giúp bánh sau khi nướng 2-3 ngày sẽ 'xuống dầu', trở nên mềm mại, thơm phức và hòa quyện với nhân bánh.",
+        image: "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=800&q=80",
+        ingredients: ["300g bột mì đa dụng", "200g nước đường bánh nướng đã ủ", "50ml dầu ăn, 1 lòng đỏ trứng", "Nhân hạt sen nhuyễn, đậu xanh hoặc thập cẩm lạp xưởng, trứng muối"],
+        steps: ["Trộn nước đường, dầu ăn và lòng đỏ trứng, sau đó nhào nhẹ với bột mì.", "Chia vỏ và nhân theo tỷ lệ chuẩn 1:2, bọc kín nhân và đóng khuôn hoa văn.", "Nướng lần 1 ở 180°C trong 10 phút, xịt nước và để nguội.", "Phết hỗn hợp trứng sữa mỏng lên mặt bánh, nướng thêm 2 lần mỗi lần 5 phút."],
+        pairing: "Trà sen Tây Hồ nóng."
+      },
+      {
+        id: 9,
+        name: "Bánh Nhung Đỏ Red Velvet",
+        category: "Bánh Kem & Lạnh",
+        origin: "🇺🇸 Hoa Kỳ",
+        calories: 370,
+        mood: "sweet",
+        shortDesc: "Cốt bánh bông lan đỏ thẫm mịn như nhung thoảng hương cacao, phủ kem phô mai chua ngọt tinh tế.",
+        story: "Nổi tiếng từ khách sạn Waldorf-Astoria (New York) thập niên 1920. Phản ứng hóa học giữa bột cacao tự nhiên, giấm táo và sữa bơ (buttermilk) tạo nên kết cấu cốt bánh ẩm mượt như nhung lụa cùng sắc đỏ quyến rũ.",
+        image: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=800&q=80",
+        ingredients: ["250g bột mì làm bánh (Cake Flour)", "15g bột cacao nguyên chất", "240ml Buttermilk, 110g bơ lạt", "200g Cream Cheese & 150ml kem tươi làm lớp phủ"],
+        steps: ["Đánh bông bơ với đường, thêm trứng và màu đỏ thực phẩm tự nhiên.", "Trộn xen kẽ bột khô và Buttermilk đến khi mịn.", "Nướng cốt bánh ở 175°C trong 25-30 phút, để nguội và cắt làm 3 lớp.", "Đánh bông Cream Cheese với kem tươi, phết xen kẽ từng tầng bánh."],
+        pairing: "Trà trái cây nhiệt đới hoặc Cà phê Americano."
+      },
+      {
+        id: 10,
+        name: "Bông Lan Trứng Muối",
+        category: "Bánh Truyền Thống Việt",
+        origin: "🇻🇳 Vũng Tàu, Việt Nam",
+        calories: 360,
+        mood: "savory",
+        shortDesc: "Cốt bánh bông lan mềm xốp phủ đẫm sốt dầu trứng béo ngậy, chà bông mặn mà và trứng muối bùi thơm.",
+        story: "Món bánh sáng tạo trứ danh của ẩm thực đường phố Việt Nam. Sự kết hợp tưởng chừng đối lập giữa cốt bánh ngọt nhẹ và phần topping mặn béo tạo nên sức hút khó cưỡng cho mọi lứa tuổi.",
+        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80",
+        ingredients: ["4 quả trứng gà, 90g bột mì số 8", "40ml sữa tươi, 40ml dầu ăn", "6 lòng đỏ trứng muối nướng chín", "100g chà bông heo & sốt dầu trứng phô mai"],
+        steps: ["Tách lòng trắng và lòng đỏ trứng, đánh bông lòng trắng tạo chóp mềm.", "Trộn nhẹ nhàng hỗn hợp lòng đỏ với bột mì theo kỹ thuật fold.", "Nướng ở 160°C trong 35 phút cho cốt bánh chín vàng xốp.", "Phết sốt dầu trứng lên mặt bánh, xếp trứng muối và phủ kín chà bông."],
+        pairing: "Trà tắc mật ong hoặc Trà xanh lạnh."
+      },
+      {
+        id: 11,
+        name: "Su Kem Vỏ Giòn (Choux au Craquelin)",
+        category: "Bánh Ngàn Lớp & Nướng",
+        origin: "🇫🇷 Nước Pháp",
+        calories: 250,
+        mood: "sweet",
+        shortDesc: "Vỏ bánh phồng rỗng giòn tan nhờ lớp đường bơ nướng bên trên, bên trong ngập tràn kem vani mát lạnh.",
+        story: "Phiên bản nâng cấp hiện đại của bánh Choux cổ điển. Lớp bột đường bơ mỏng (craquelin) đặt lên trên trước khi nướng giúp chiếc bánh nở tròn đều, giòn lâu và thơm lừng vị đường nâu.",
+        image: "https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=800&q=80",
+        ingredients: ["100g bơ lạt, 125g bột mì, 4 quả trứng gà", "200ml nước, 1 nhúm muối", "Lớp vỏ giòn: 50g bơ, 60g đường nâu, 60g bột mì", "Nhân kem Pastry: sữa tươi, lòng đỏ trứng, tinh chất vani"],
+        steps: ["Cán mỏng hỗn hợp bơ đường nâu làm vỏ giòn, cắt khoanh tròn cấp đông.", "Đun sôi nước và bơ, đổ bột mì vào khuấy thành khối rồi trộn từng quả trứng.", "Bắt bánh lên khay, đặt miếng vỏ giòn lên trên và nướng ở 190°C trong 25 phút.", "Bơm nhân kem trứng vani lạnh vào bên trong bánh trước khi dùng."],
+        pairing: "Trà đen Ceylon hoặc Sữa tươi không đường."
+      },
+      {
+        id: 12,
+        name: "Bánh Mì Hoa Cúc Brioche",
+        category: "Bánh Mì Thủ Công",
+        origin: "🇫🇷 Nước Pháp",
+        calories: 310,
+        mood: "savory",
+        shortDesc: "Thớ bánh xé sợi dai mềm, đậm vị bơ trứng béo ngậy cùng hương hoa cam thanh khiết đặc trưng.",
+        story: "Brioche là dòng bánh mì giàu bơ và trứng bậc nhất của Pháp, tạo hình thắt bím tinh tế. Khi xé từng thớ bánh, hương thơm của bơ thượng hạng và tinh dầu hoa cam lan tỏa vô cùng dễ chịu.",
+        image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
+        ingredients: ["350g bột mì số 13", "120g bơ lạt để mềm", "3 quả trứng gà, 60g đường", "10ml nước hoa cam (Orange Blossom Water), hạnh nhân lát"],
+        steps: ["Nhào bột mì, trứng, đường và men nở đến khi dẻo mịn.", "Cho từng miếng bơ mềm vào nhào kỹ đến khi khối bột bóng mượt.", "Ủ lạnh qua đêm, sau đó chia 3 phần, vê dài và thắt bím đặt vào khuôn.", "Ủ nở gấp đôi, phết trứng, rắc hạnh nhân lát và nướng ở 175°C trong 25 phút."],
+        pairing: "Sữa hạt ấm hoặc Cà phê Cappuccino."
+      }
+    ];
+
+    let currentCategory = 'all';
+    let favorites = JSON.parse(localStorage.getItem('bakery_favorites')) || [];
+    let tray = JSON.parse(localStorage.getItem('bakery_tray')) || [];
+
+    function saveState() {
+      localStorage.setItem('bakery_favorites', JSON.stringify(favorites));
+      localStorage.setItem('bakery_tray', JSON.stringify(tray));
+      updateBadges();
+    }
+
+    function updateBadges() {
+      document.getElementById('fav-count').textContent = favorites.length;
+      const totalTrayCount = tray.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('tray-count').textContent = totalTrayCount;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2400);
+    }
+
+    function renderCakes(list) {
+      const grid = document.getElementById('cakes-grid');
+      const empty = document.getElementById('empty-state');
+      grid.innerHTML = '';
+
+      if (list.length === 0) {
+        grid.classList.add('hidden');
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      grid.classList.remove('hidden');
+      empty.classList.add('hidden');
+
+      list.forEach(cake => {
+        const isFav = favorites.includes(cake.id);
+        const card = document.createElement('div');
+        card.className = "bakery-card bg-white rounded-3xl overflow-hidden border border-[#EADFD3] bakery-shadow transition-all duration-300 flex flex-col justify-between";
+        card.innerHTML = `
+          <div>
+            <div class="relative h-52 overflow-hidden group cursor-pointer" onclick="openDetailModal(${cake.id})">
+              <img src="${cake.image}" alt="${cake.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-bold text-[#3D2B1F]">
+                ${cake.origin}
+              </span>
+              <button onclick="event.stopPropagation(); toggleFavorite(${cake.id})" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow-sm transition" title="Yêu thích">
+                ${isFav ? '❤️' : '🤍'}
+              </button>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between text-xs text-[#9A8270] mb-1">
+                <span>${cake.category}</span>
+                <span>~${cake.calories} kcal</span>
+              </div>
+              <h3 onclick="openDetailModal(${cake.id})" class="text-2xl font-bold text-[#3D2B1F] hover:text-[#C66D4B] cursor-pointer transition">
+                ${cake.name}
+              </h3>
+              <p class="text-xs sm:text-sm text-[#6D5A4C] mt-2 line-clamp-2 leading-relaxed">
+                ${cake.shortDesc}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-2 flex items-center gap-2">
+            <button onclick="openDetailModal(${cake.id})" class="flex-1 py-2.5 rounded-xl bg-[#F4EDE4] hover:bg-[#EADFD3] text-xs font-bold text-[#3D2B1F] transition">
+              Công thức & Chi tiết
+            </button>
+            <button onclick="addToTray(${cake.id})" class="px-3.5 py-2.5 rounded-xl bg-[#C66D4B] hover:bg-[#A85738] text-white text-xs font-bold transition" title="Thêm vào khay thử">
+              + Khay
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.remove('bg-[#F4EDE4]', 'text-[#5E493A]');
+          btn.classList.add('bg-[#3D2B1F]', 'text-white');
+        } else {
+          btn.classList.add('bg-[#F4EDE4]', 'text-[#5E493A]');
+          btn.classList.remove('bg-[#3D2B1F]', 'text-white');
+        }
+      });
+      filterCakes();
+    }
+
+    function filterCakes() {
+      const query = document.getElementById('search-input').value.toLowerCase().trim();
+      const filtered = cakesData.filter(cake => {
+        const matchCat = currentCategory === 'all' || cake.category === currentCategory;
+        const matchQuery =
+          cake.name.toLowerCase().includes(query) ||
+          cake.shortDesc.toLowerCase().includes(query) ||
+          cake.origin.toLowerCase().includes(query) ||
+          cake.ingredients.some(i => i.toLowerCase().includes(query));
+        return matchCat && matchQuery;
+      });
+      renderCakes(filtered);
+    }
+
+    function resetFilters() {
+      document.getElementById('search-input').value = '';
+      setCategory('all');
+    }
+
+    function toggleFavorite(id) {
+      const cake = cakesData.find(c => c.id === id);
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(item => item !== id);
+        showToast(`Đã bỏ "${cake.name}" khỏi yêu thích`);
+      } else {
+        favorites.push(id);
+        showToast(`Đã lưu "${cake.name}" vào yêu thích`);
+      }
+      saveState();
+      filterCakes();
+      renderFavoritesList();
+    }
+
+    function addToTray(id) {
+      const cake = cakesData.find(c => c.id === id);
+      const existing = tray.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        tray.push({ id: id, qty: 1 });
+      }
+      saveState();
+      showToast(`Đã thêm "${cake.name}" vào khay bánh!`);
+    }
+
+    function updateTrayQty(id, delta) {
+      const item = tray.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        tray = tray.filter(i => i.id !== id);
+      }
+      saveState();
+      renderTrayList();
+    }
+
+    function clearTray() {
+      tray = [];
+      saveState();
+      renderTrayList();
+      showToast("Đã làm trống khay bánh");
+    }
+
+    function openDetailModal(id) {
+      const cake = cakesData.find(c => c.id === id);
+      if (!cake) return;
+
+      document.getElementById('modal-img').src = cake.image;
+      document.getElementById('modal-cat').textContent = cake.category;
+      document.getElementById('modal-origin').textContent = `• ${cake.origin}`;
+      document.getElementById('modal-cal').textContent = `• ~${cake.calories} kcal/phần`;
+      document.getElementById('modal-title').textContent = cake.name;
+      document.getElementById('modal-story').textContent = cake.story;
+      document.getElementById('modal-pairing').textContent = cake.pairing;
+
+      const ingList = document.getElementById('modal-ingredients');
+      ingList.innerHTML = cake.ingredients.map(i => `<li>${i}</li>`).join('');
+
+      const stepList = document.getElementById('modal-steps');
+      stepList.innerHTML = cake.steps.map(s => `<li>${s}</li>`).join('');
+
+      const favBtn = document.getElementById('modal-fav-btn');
+      favBtn.textContent = favorites.includes(cake.id) ? '❤️ Đã yêu thích' : '🤍 Yêu thích';
+      favBtn.onclick = () => {
+        toggleFavorite(cake.id);
+        favBtn.textContent = favorites.includes(cake.id) ? '❤️ Đã yêu thích' : '🤍 Yêu thích';
+      };
+
+      const trayBtn = document.getElementById('modal-tray-btn');
+      trayBtn.onclick = () => addToTray(cake.id);
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    function openFavoritesModal() {
+      renderFavoritesList();
+      document.getElementById('favorites-modal').classList.remove('hidden');
+    }
+
+    function closeFavoritesModal() {
+      document.getElementById('favorites-modal').classList.add('hidden');
+    }
+
+    function renderFavoritesList() {
+      const container = document.getElementById('favorites-list');
+      if (favorites.length === 0) {
+        container.innerHTML = `<p class="text-center text-sm text-[#7C685A] py-8">Bạn chưa lưu chiếc bánh yêu thích nào. Hãy nhấn ❤️ ở mỗi thẻ bánh nhé!</p>`;
+        return;
+      }
+      container.innerHTML = favorites.map(id => {
+        const cake = cakesData.find(c => c.id === id);
+        return `
+          <div class="flex items-center justify-between bg-white p-3 rounded-2xl border border-[#EADFD3]">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="closeFavoritesModal(); openDetailModal(${cake.id})">
+              <img src="${cake.image}" class="w-12 h-12 rounded-xl object-cover">
+              <div>
+                <h4 class="font-bold text-sm text-[#3D2B1F]">${cake.name}</h4>
+                <span class="text-xs text-[#7C685A]">${cake.origin}</span>
+              </div>
+            </div>
+            <button onclick="toggleFavorite(${cake.id})" class="text-xs px-3 py-1.5 rounded-lg bg-[#FDF3EE] text-[#C66D4B] font-semibold">Xóa</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openTrayModal() {
+      renderTrayList();
+      document.getElementById('tray-modal').classList.remove('hidden');
+    }
+
+    function closeTrayModal() {
+      document.getElementById('tray-modal').classList.add('hidden');
+    }
+
+    function renderTrayList() {
+      const container = document.getElementById('tray-list');
+      if (tray.length === 0) {
+        container.innerHTML = `<p class="text-center text-sm text-[#7C685A] py-8">Khay bánh đang trống. Hãy chọn thêm bánh để lên thực đơn tiệc trà nhé!</p>`;
+        document.getElementById('tray-total-items').textContent = '0 chiếc';
+        document.getElementById('tray-total-cal').textContent = '0 kcal';
+        return;
+      }
+
+      let totalItems = 0;
+      let totalCal = 0;
+
+      container.innerHTML = tray.map(item => {
+        const cake = cakesData.find(c => c.id === item.id);
+        totalItems += item.qty;
+        totalCal += cake.calories * item.qty;
+        return `
+          <div class="flex items-center justify-between bg-white p-3 rounded-2xl border border-[#EADFD3]">
+            <div class="flex items-center gap-3">
+              <img src="${cake.image}" class="w-12 h-12 rounded-xl object-cover">
+              <div>
+                <h4 class="font-bold text-sm text-[#3D2B1F]">${cake.name}</h4>
+                <span class="text-xs text-[#7C685A]">${cake.calories * item.qty} kcal</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="updateTrayQty(${cake.id}, -1)" class="w-7 h-7 rounded-lg bg-[#F4EDE4] font-bold">-</button>
+              <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+              <button onclick="updateTrayQty(${cake.id}, 1)" class="w-7 h-7 rounded-lg bg-[#F4EDE4] font-bold">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('tray-total-items').textContent = `${totalItems} chiếc`;
+      document.getElementById('tray-total-cal').textContent = `${totalCal.toLocaleString('vi-VN')} kcal`;
+    }
+
+    function recommendByMood(mood) {
+      const matches = cakesData.filter(c => c.mood === mood);
+      const pick = matches[Math.floor(Math.random() * matches.length)];
+      if (!pick) return;
+
+      document.getElementById('mood-img').src = pick.image;
+      document.getElementById('mood-origin').textContent = `• ${pick.origin}`;
+      document.getElementById('mood-title').textContent = pick.name;
+      document.getElementById('mood-desc').textContent = pick.shortDesc;
+      document.getElementById('mood-pairing').textContent = `☕ Thưởng thức cùng: ${pick.pairing}`;
+      document.getElementById('mood-detail-btn').onclick = () => openDetailModal(pick.id);
+    }
+
+    // Close modals on backdrop click
+    window.onclick = function(event) {
+      if (event.target.id === 'detail-modal') closeDetailModal();
+      if (event.target.id === 'favorites-modal') closeFavoritesModal();
+      if (event.target.id === 'tray-modal') closeTrayModal();
+    };
+
+    // Initial load
+    updateBadges();
+    renderCakes(cakesData);
+  </script>
+</body>
+</html>
